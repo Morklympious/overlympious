@@ -1,8 +1,6 @@
 <script>
     import { waapi } from "animejs";
    
-
-    
     let { front, back, done = () => {} } = $props();
 
     /** @type {HTMLElement | Undefined} */
@@ -59,7 +57,7 @@
         justify-content: center;
         align-items: center;
         aspect-ratio: 16 / 9;
-        width: 80vw;
+        width: 60vw;
         background-color: var(--color-light);
 
         border: 1rem solid var(--color-mork-secondary);

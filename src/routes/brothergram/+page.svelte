@@ -2,12 +2,10 @@
     import Postcard from "components/postcard/postcard.svelte";
     const { data } = $props();
 
-    const finish = () => {
-        sunnygram.play();
-    }
-
+    const finish = () => brothergram.play();
+    
     /** @type {HTMLVideoElement} */
-    let sunnygram;
+    let brothergram;
 </script>
 
 <style>
@@ -32,7 +30,7 @@
         width: 100vw;
 
         /** Remove when you ship, you fuck. */
-        background-color: var(--color-dark, #000);
+        background-color: transparent;
 
         color: var(--color-light);
     }
@@ -48,16 +46,39 @@
         height: 100%;
         padding: 1rem;
     }
+
+    .back-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .fancy {
+        font-family: "Meow Script";
+        font-size: 0.8em;
+    }
+
+    .text {
+        font-size: 0.8em;
+    }
 </style>
 
 {#snippet front()}
-    <h1 class="animation-breathe"> BROTHERGRAM </h1>
+    <div class="front-container">
+        <h1 class="text animation-breathe"> BROTHERGRAM </h1>
+    </div>
 {/snippet}
 
 {#snippet back()}
-    <video class="video" src="{data.brothergram}" controls volume=0.3 bind:this={sunnygram}>
-        <track kind="captions" />
-    </video>
+    <div class="back-container">
+        <p class="text fancy">You are now listening to...</p>
+        <p class="text animation-breathe"> {data.brothergram.split("brothergram/")[1]} </p>
+        <p class="text fancy">... via brothergram</p>
+    </div>
+    <audio class="video" volume=0.3 bind:this={brothergram}>
+        <source src={data.brothergram} />
+    </audio>
 {/snippet}
 
 <!-- <h1 class="title animation-breathe">BROTHERGRAM</h1> -->
