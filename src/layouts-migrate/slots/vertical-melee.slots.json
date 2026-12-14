@@ -1,0 +1,94 @@
+{
+  "version": 3,
+  "page": "vertical-melee.html",
+  "exportedAt": "2026-11-29T01:13:54.335Z",
+  "layouts": [
+    {
+      "name": "Melee V",
+      "scene": "scene-v-melee",
+      "canvas": {
+        "name": "Aitum Vertical",
+        "width": 1080,
+        "height": 1920
+      },
+      "slots": [
+        {
+          "id": "background",
+          "label": "Melee V · Background",
+          "source": "Source Clone 4",
+          "fit": "cover",
+          "zoom": 1,
+          "crop": [
+            404,
+            0,
+            404,
+            0
+          ],
+          "rect": [
+            0,
+            0,
+            1080,
+            1920
+          ]
+        },
+        {
+          "id": "cam",
+          "label": "Melee V · Cam",
+          "source": "scene-camera-framed",
+          "fit": "bounds",
+          "zoom": 1,
+          "crop": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            28,
+            28,
+            1024,
+            576
+          ]
+        },
+        {
+          "id": "game",
+          "label": "Melee V · Game",
+          "source": "game-source-melee",
+          "fit": "bounds",
+          "zoom": 1,
+          "crop": [
+            404,
+            0,
+            404,
+            0
+          ],
+          "rect": [
+            28,
+            628,
+            1024,
+            842
+          ]
+        },
+        {
+          "id": "now-playing",
+          "label": "Melee V · Now Playing",
+          "source": "[BROWSER] Spotify Now Playing",
+          "fit": "native",
+          "zoom": 1.28,
+          "crop": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            28,
+            1700,
+            1024,
+            192
+          ]
+        }
+      ]
+    }
+  ]
+}

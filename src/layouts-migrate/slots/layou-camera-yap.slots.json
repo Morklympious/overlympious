@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "page": "layout-camera.html",
+  "exportedAt": "2026-12-14T00:08:15.568Z",
+  "layouts": [
+    {
+      "name": "camera",
+      "scene": "scene-yap",
+      "canvas": {
+        "name": null,
+        "width": 1920,
+        "height": 1080
+      },
+      "slots": [
+        {
+          "id": "camera",
+          "label": "camera Â· Camera",
+          "source": "scene-camera-framed",
+          "fit": "bounds",
+          "zoom": 1,
+          "crop": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            240,
+            135,
+            1440,
+            810
+          ]
+        }
+      ]
+    }
+  ]
+}

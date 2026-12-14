@@ -1,0 +1,75 @@
+{
+  "version": 3,
+  "page": "layout-yarg.html",
+  "exportedAt": "2026-12-02T00:32:56.692Z",
+  "layouts": [
+    {
+      "name": "",
+      "scene": "scene-blember",
+      "canvas": {
+        "name": null,
+        "width": 1920,
+        "height": 1080
+      },
+      "slots": [
+        {
+          "id": "cam",
+          "label": " · Cam",
+          "source": "scene-camera-framed",
+          "fit": "bounds",
+          "zoom": 1,
+          "crop": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            4,
+            4,
+            600,
+            356
+          ]
+        },
+        {
+          "id": "chat",
+          "label": " · Chat",
+          "source": "browser-stream-chat",
+          "fit": "bounds",
+          "zoom": 1,
+          "crop": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            4,
+            364,
+            600,
+            712
+          ]
+        },
+        {
+          "id": "game",
+          "label": " · Game",
+          "source": "game-source-yarg",
+          "fit": "bounds",
+          "zoom": 1,
+          "crop": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            608,
+            364,
+            1308,
+            712
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "version": 3,
+  "page": "vertical-layout-camera.html",
+  "exportedAt": "2026-12-14T00:14:07.511Z",
+  "layouts": [
+    {
+      "name": "yapping-vertical",
+      "scene": "scene-v-yapping",
+      "canvas": {
+        "name": "Aitum Vertical",
+        "width": 1080,
+        "height": 1920
+      },
+      "slots": [
+        {
+          "id": "background",
+          "label": "yapping-vertical · Background",
+          "source": "Source Clone 4",
+          "fit": "cover",
+          "zoom": 1,
+          "crop": [
+            404,
+            0,
+            404,
+            0
+          ],
+          "rect": [
+            0,
+            0,
+            1080,
+            1920
+          ]
+        },
+        {
+          "id": "camera",
+          "label": "yapping-vertical · Camera",
+          "source": "scene-camera-framed",
+          "fit": "bounds",
+          "zoom": 1,
+          "crop": [
+            404,
+            0,
+            404,
+            0
+          ],
+          "rect": [
+            28,
+            628,
+            1024,
+            842
+          ]
+        }
+      ]
+    }
+  ]
+}

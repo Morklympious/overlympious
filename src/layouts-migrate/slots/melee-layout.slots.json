@@ -1,0 +1,75 @@
+{
+  "version": 3,
+  "page": "layout-melee.html",
+  "exportedAt": "2026-12-01T02:43:27.052Z",
+  "layouts": [
+    {
+      "name": "Melee",
+      "scene": "[SCENE] Melee",
+      "canvas": {
+        "name": null,
+        "width": 1920,
+        "height": 1080
+      },
+      "slots": [
+        {
+          "id": "cam",
+          "label": "Melee · Cam",
+          "source": "scene-camera-framed",
+          "fit": "bounds",
+          "zoom": 1,
+          "crop": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            10,
+            4,
+            585,
+            353
+          ]
+        },
+        {
+          "id": "chat",
+          "label": "Melee · Chat",
+          "source": "browser-stream-chat",
+          "fit": "bounds",
+          "zoom": 1,
+          "crop": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rect": [
+            4,
+            364,
+            600,
+            712
+          ]
+        },
+        {
+          "id": "game",
+          "label": "Melee · Game",
+          "source": "game-source-melee",
+          "fit": "bounds",
+          "zoom": 1,
+          "crop": [
+            404,
+            0,
+            404,
+            0
+          ],
+          "rect": [
+            608,
+            4,
+            1308,
+            1072
+          ]
+        }
+      ]
+    }
+  ]
+}

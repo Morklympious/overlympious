@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Doctype added: without it Chrome renders in quirks mode, and measurements are less predictable. -->
+<html>
+    <head>
+        <link href="https://cdn.jsdelivr.net/npm/reset-css@5.0.2/reset.min.css" rel="stylesheet">
+        <style>
+
+            * { box-sizing: border-box; }
+            .variables {
+                --color-m-dark: #191C24;
+                --color-m-light: #F7F4EA;
+
+                --color-background: #444;
+
+                --spacing-small: 0.25rem;
+
+                /* NEW: gap between the camera and the edge of its corner panel (left/right). */
+                --cam-inset: 12px;
+            }
+
+            .container {
+                /* background-color: var(--color-m-light); */
+
+                padding: var(--spacing-small);
+               
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+
+                height: 100vh;
+                width: 100vw;
+            }
+
+            .section {
+                outline: 0.2rem solid var(--color-m-light);
+            }
+
+            .camera-area 
+            {
+                height: 75vh;
+                width: 75vw;
+            }
+
+        </style>
+    </head>
+    <body class="variables">
+        <main class="container" data-layout="camera" data-scene="scene-yap">
+            <div class="camera-area"
+                 data-slot="camera"
+                 data-source="scene-camera-framed"
+            >
+            </div>
+        </main>
+
+        <!-- Measures the data-slot boxes and exports them. Does nothing inside OBS. -->
+        <script src="../slots-export.js"></script>
+    </body>
+</html>
