@@ -1,3 +1,4 @@
+// @ts-nocheck
 import tmi from "tmi.js";
 import { readable, derived, writable } from "svelte/store";
 

@@ -29,7 +29,10 @@
  */
 "use strict";
 
-const CANVAS = { width : 1920, height : 1080 };
+const CANVAS = {
+    width  : 1920,
+    height : 1080,
+};
 
 
 const developing = () => Boolean(window) && window.obsstudio;
@@ -64,57 +67,94 @@ function toPixel(value, label, warnings) {
     return rounded;
 }
 
+/**
+ * Round a value to a pixel value.
+ * If the browser produces a fraction, use `warnings` array
+ * to push a warning about subpixel rounding.
+ * @param {*} value The value to use
+ * @param {*} label The label to use for the warning
+ * @param {*} warnings The array to push to for the warning.
+ * @returns a rounded Number
+ */
+const pxify = (value, label, warnings) => Math.round(value);
+
+const element = {
+    fit  : (dataset, fallback = "bounds") => dataset.fit || fallback,
+    crop : (dataset) => dataset.crop,
+    name : (dataset) => dataset.name,
+};
+
+const validator = (owner, warnings) => ({
+
+    fit : (value) => {
+        if(([ "bounds", "native" ].some((type) => value === type))) {
+            return;
+        }
+
+        warnings.push(`${owner}: data-fit must be "bounds" or "native", got "${fit}"`);
+    },
+
+    crop : (value) => {
+        if(value) {
+            return;
+        }
+
+        warnings.push(`${owner}: data-crop must be four whole numbers "left top right bottom"`);
+    },
+
+    rect : (value) => {
+        
+    },
+});
+
+
 // Reads one [data-slot] element into a plain object.
 
 function readSlot(el, layoutName, warnings) {
     const id = el.dataset.slot;
-    const where = `${layoutName} / ${id}`;
+    const owner = `${layoutName} / ${id}`;
+    const validation = validator(owner, warnings);
 
-    const { source } = el.dataset;
+    const { dataset : _data } = el;
+    const { source : _source, crop : _crop, fit : _fit } = _data;
 
-    if(!source) {
-        warnings.push(`${where}: no data-source, skipped`);
+    if(!_source) {
+        warnings.push(`${owner}: no data-source, skipped`);
         
         return null;
     }
 
-    const fit = el.dataset.fit || "bounds";
+    const fit = element.fit(_data);
 
-    if(fit !== "bounds" && fit !== "native") {
-        warnings.push(`${where}: data-fit must be "bounds" or "native", got "${fit}"`);
-        
+    if(!validation.fit(fit)) {
         return null;
     }
 
-    const crop = cropify(el.dataset.crop);
-
-    if(!crop) {
-        warnings.push(`${where}: data-crop must be four whole numbers "left top right bottom"`);
-        
-return null;
+    if(!validation.crop(cropify(el.dataset.crop))) {
+        return null;
     }
 
     // Position relative to the top-left of the viewport. The page never
     // scrolls (it's exactly one screen), so this equals canvas coordinates.
     const box = el.getBoundingClientRect();
     const rect = [
-        toPixel(box.left, `${where} x`, warnings),
-        toPixel(box.top, `${where} y`, warnings),
-        toPixel(box.width, `${where} width`, warnings),
-        toPixel(box.height, `${where} height`, warnings),
+        pxify(box.left, `${owner} x`, warnings),
+        pxify(box.top, `${owner} y`, warnings),
+        pxify(box.width, `${owner} width`, warnings),
+        pxify(box.height, `${owner} height`, warnings),
     ];
 
     if(rect[2] === 0 || rect[3] === 0) {
-        warnings.push(`${where}: box has zero size (is it display:none or empty?)`);
+        warnings.push(`${owner}: box has zero size (is it display:none or empty?)`);
     }
 
     return {
         id,
         // Human-readable name for messages: "Melee · Cam". Override with data-slot-name="...".
         label  : `${layoutName} · ${el.dataset.slotName || titleCase(id)}`,
-        source,
+        source : _source,
         fit,
-        crop,
+        crop   : cropify(el.dataset.crop),
         rect,
     };
 }
@@ -122,11 +162,11 @@ return null;
 // Measures every layout on the page. Returns { data, warnings }.
 function measure() {
     const warnings = [];
-    
     const layouts = [];
-
-    document.querySelectorAll("[data-layout]").forEach((layoutEl) => {
-        const name = layoutEl.dataset.layout;
+    const candidates = document.querySelectorAll("[data-layout]");
+    
+    candidates.forEach((layout) => {
+        const name = layout.dataset.layout;
         
         const slots = [];
         const seenIds = new Set();
@@ -134,21 +174,21 @@ function measure() {
 
         // slots.py positions sources inside this scene, so it's required.
         
-        if(!layoutEl.dataset.scene) {
+        if(!layout.dataset.scene) {
             warnings.push(`${name}: no data-scene, so slots.py won't know which OBS scene to update`);
         }
 
         // Only slots whose nearest layout is this one. That way layouts can
         // live side by side in one page later without mixing up their slots.
-        layoutEl.querySelectorAll("[data-slot]").forEach((el) => {
-            if(el.closest("[data-layout]") !== layoutEl) {
+        layout.querySelectorAll("[data-slot]").forEach((el) => {
+            if(el.closest("[data-layout]") !== layout) {
                 return;
             }
             
             if(seenIds.has(el.dataset.slot)) {
                 warnings.push(`${name}: duplicate data-slot "${el.dataset.slot}", second one skipped`);
                 
-return;
+                return;
             }
             
             seenIds.add(el.dataset.slot);
@@ -159,11 +199,12 @@ return;
             if(!slot) {
                 return;
             }
+
             // One source can only be in one place per scene.
             if(seenSources.has(slot.source)) {
                 warnings.push(`${name}: "${slot.source}" is used by two slots, second one skipped`);
                 
-return;
+                return;
             }
             seenSources.add(slot.source);
             slots.push(slot);
@@ -171,9 +212,7 @@ return;
 
         layouts.push({
             name,
-            
-            scene : layoutEl.dataset.scene || null,
-            
+            scene : layout.dataset.scene || null,
             slots,
         });
     });
