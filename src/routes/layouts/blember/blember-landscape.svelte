@@ -1,27 +1,32 @@
-<main class="container" data-layout="" data-scene="scene-blember">
-        <div 
-            class="section cam-box"
-            data-slot="cam"
-            data-source="scene-camera-framed"
-        >
-        </div>
-        <div class="section header">
-            <h1>Season of Blember</h1>
-            <p class="subtitle">(!pin / !poster / 3301 DEAD NOTES (bitch))</p>
-            <p class="subtitle">FCs: 1</p>
-        </div>
-        <div 
-            class="section chat"
-            data-slot="chat"
-            data-source="browser-stream-chat"
-        >
-        </div>
-        <div 
-            class="section game-area game"
-            data-slot="game"
-            data-source="game-source-yarg"
-        >
-        </div>
+<main 
+    class="layout container" 
+    data-layout="melee" 
+    data-scene="scene-blember"
+    data-canvas-size="1920x1080"
+>
+    <div 
+        class="section cam-box"
+        data-slot="cam"
+        data-source="scene-camera-framed"
+    >
+    </div>
+    <div class="section header">
+        <h1>Season of Blember</h1>
+        <p class="subtitle">(!pin / !poster / 3301 DEAD NOTES (bitch))</p>
+        <p class="subtitle">FCs: 1</p>
+    </div>
+    <div 
+        class="section chat"
+        data-slot="chat"
+        data-source="browser-stream-chat"
+    >
+    </div>
+    <div 
+        class="section game-area game"
+        data-slot="game"
+        data-source="game-source-yarg"
+    >
+    </div>
 </main>
 
 <style>

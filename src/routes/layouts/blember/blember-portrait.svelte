@@ -12,7 +12,8 @@ Sources are the real ones from your vertical Melee scene:
     data-layout="yarg-vertical"
     data-scene="scene-v-blember"
     data-canvas="Aitum Vertical"
-    data-canvas-size="1080x1920">
+    data-canvas-size="1080x1920"
+>
 
 
 <div class="ring"

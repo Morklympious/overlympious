@@ -34,6 +34,9 @@ const CANVAS = {
     height : 1080,
 };
 
+const FITS = [ "bounds", "cover", "native" ];
+const RECT = [[ "left", "x" ], [ "top", "y" ], [ "width", "width" ], [ "height", "height" ]];
+
 
 const developing = () => Boolean(window) && window.obsstudio;
 
@@ -41,6 +44,33 @@ function titleCase(text = "") {
     return text.split(/[-_\s]+/).map((word) => word.charAt(0).toUpperCase() + word.slice(1))
 .join(" ");
 }
+
+
+const element = {
+    source : (dataset) => dataset.source,
+    fit    : (dataset, fallback = "bounds") => dataset.fit || fallback,
+    crop   : (dataset) => dataset.crop,
+    zoom   : (dataset) => Number(dataset.zoom ?? 1),
+    label  : (dataset, name) => `${name} - ${dataset.slotName || titleCase(dataset.slot)}`,
+};
+
+const validator = (owner, warnings) => {
+    const fail = (message) => {
+        warnings.push(`${owner}: ${message}`);
+
+        return false;
+    };
+
+    
+    return {
+        source : (value) => Boolean(value) || fail("no data-source, skipped"),
+        fit    : (value) => FITS.includes(value) || fail(`data-fit must be one of ${FITS.join(", ")}, got ${value}`),
+        crop   : (value) => Boolean(value) || fail(`data-crop must be four whole numbers "left top right bottom"`),
+        zoom   : (value) => (Number.isFinite(value) && value > 0) || fail(`data-zoom must be a positive number`),
+        sized  : ([ , , w, h ]) => (w > 0 && h > 0) || fail("box has zero size (is it display:none or empty?)"),
+    };
+};
+
 
 const cropify = (text = "0 0 0 0") => {
     text = text.trim();
@@ -77,35 +107,6 @@ function toPixel(value, label, warnings) {
  * @returns a rounded Number
  */
 const pxify = (value, label, warnings) => Math.round(value);
-
-const element = {
-    fit  : (dataset, fallback = "bounds") => dataset.fit || fallback,
-    crop : (dataset) => dataset.crop,
-    name : (dataset) => dataset.name,
-};
-
-const validator = (owner, warnings) => ({
-
-    fit : (value) => {
-        if(([ "bounds", "native" ].some((type) => value === type))) {
-            return;
-        }
-
-        warnings.push(`${owner}: data-fit must be "bounds" or "native", got "${fit}"`);
-    },
-
-    crop : (value) => {
-        if(value) {
-            return;
-        }
-
-        warnings.push(`${owner}: data-crop must be four whole numbers "left top right bottom"`);
-    },
-
-    rect : (value) => {
-        
-    },
-});
 
 
 // Reads one [data-slot] element into a plain object.
@@ -160,7 +161,7 @@ function readSlot(el, layoutName, warnings) {
 }
 
 // Measures every layout on the page. Returns { data, warnings }.
-function measure() {
+function measure(container) {
     const warnings = [];
     const layouts = [];
     const candidates = document.querySelectorAll("[data-layout]");
@@ -224,11 +225,17 @@ function measure() {
         }
     });
 
+    console.log({ dim : container.dataset.canvasSize });
+    const sizes = container.dataset.canvasSize.split("x");
+    const _canvas = {
+        width  : sizes[0],
+        height : sizes[1],
+    };
     const data = {
         version    : 2,
         page       : location.pathname.split("/").pop(),
         exportedAt : new Date().toISOString(),
-        canvas     : CANVAS,
+        canvas     : _canvas,
         
         layouts,
     };
@@ -237,8 +244,8 @@ function measure() {
     return { data, warnings };
 }
 
-function viewportIsCanvas() {
-    return window.innerWidth === CANVAS.width && window.innerHeight === CANVAS.height;
+function viewportIsCanvas(canvas) {
+    return window.innerWidth === canvas.width && window.innerHeight === canvas.height;
 }
 
 // ----------------------------------------------------------------
@@ -254,7 +261,7 @@ return `${page.replace(/\.html?$/i, "")}.slots.json`;
 }
 
 function downloadJson() {
-    const { data } = measure();
+    const { data } = measure(document.querySelector(".layout"));
     const blob = new Blob([ `${JSON.stringify(data, null, 2)}\n` ], { type : "application/json" });
     const link = document.createElement("a");
 
@@ -266,7 +273,7 @@ function downloadJson() {
 
 
 function copyJson(button) {
-    const { data } = measure();
+    const { data } = measure(document.querySelector(".layout"));
 
     navigator.clipboard.writeText(JSON.stringify(data, null, 2)).then(
         () => flash(button, "Copied"),
@@ -362,6 +369,7 @@ function flash(button, text) {
             }
         }
 
+        
         const ok = viewportIsCanvas();
         const slotCount = data.layouts.reduce((n, l) => n + l.slots.length, 0);
         const status = overlay.querySelector("#slots-status");

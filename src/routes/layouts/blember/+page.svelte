@@ -1,11 +1,18 @@
 
 <script>
+	import { onMount } from "svelte";
     import BlemberLandscape from "./blember-landscape.svelte";
 	import BlemberPortrait from "./blember-portrait.svelte";
 
     import { MediaQuery } from "svelte/reactivity";
 
     const isHorizontal = new MediaQuery("orientation: landscape");
+    
+    let orientation = $state("");
+    onMount(() => {
+        orientation = isHorizontal.current ? "landscape" : "portrait";
+        console.log({ orientation });
+    });
 </script>
 
 <!--

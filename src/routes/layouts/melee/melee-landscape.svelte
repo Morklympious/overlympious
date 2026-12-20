@@ -80,7 +80,12 @@
                     "native": 1:1 pixels; size the source itself to match the box
     data-crop     optional "left top right bottom" crop, applied before fitting
 -->
-<div class="layout" data-layout="layout-melee" data-scene="scene-melee">
+<div 
+    class="layout" 
+    data-layout="layout-melee" 
+    data-scene="scene-melee"
+    data-canvas-size="1920x1080"
+>
     <div class="section corner">
 
         <div class="cam-box"

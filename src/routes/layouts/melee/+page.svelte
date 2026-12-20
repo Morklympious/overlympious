@@ -1,10 +1,17 @@
 <script>
+	import { onMount } from "svelte";
     import MeleeLandscape from "./melee-landscape.svelte";
 	import MeleePortrait from "./melee-portrait.svelte";
 
     import { MediaQuery } from "svelte/reactivity";
 
     const isHorizontal = new MediaQuery("orientation: landscape");
+    let orientation = $state("");
+    onMount(() => {
+        orientation = isHorizontal.current ? "landscape" : "portrait";
+        console.log({ orientation });
+    });
+
 </script>
 
 <!--
@@ -20,8 +27,8 @@
 -->
 <main>
     {#if isHorizontal.current}
-    <MeleeLandscape />
+        <MeleeLandscape />
     {:else}
-    <MeleePortrait />
+        <MeleePortrait />
     {/if}
 </main>
