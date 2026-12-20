@@ -1,9 +1,4 @@
-<!DOCTYPE html>
-<!-- Doctype added: without it Chrome renders in quirks mode, and measurements are less predictable. -->
-<html>
-    <head>
-        <link href="https://cdn.jsdelivr.net/npm/reset-css@5.0.2/reset.min.css" rel="stylesheet">
-        <style>
+<style>
 
             * { box-sizing: border-box; }
             .variables {
@@ -55,11 +50,11 @@
                 content: "";
                 position: absolute;
                 inset: 0;
-                background-image: url("image/falcon.png");
+                background-image: url("/assets/falcon.png");
                 background-size: contain;
                 background-position: center;
                 background-repeat: no-repeat;
-                opacity: 0.2;,
+                opacity: 0.2;
             }
 
             .game   { 
@@ -72,6 +67,7 @@
                 display: grid;
                 place-items: center;
             }
+            
             .cam-box {
                 width: calc(100% - var(--cam-inset));
                 /* aspect-ratio: 16 / 9; */
@@ -86,7 +82,6 @@
                 grid-row: 1 / -1;
             }
         </style>
-    </head>
     <body class="variables">
         <!--
             data-layout   layout name, used in messages:  "Melee · Cam"
@@ -122,7 +117,5 @@
                  data-crop="404 0 404 0"></div>
         </main>
 
-        <!-- Measures the data-slot boxes and exports them. Does nothing inside OBS. -->
-        <script src="../slots-export.js"></script>
+    
     </body>
-</html>

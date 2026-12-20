@@ -8,6 +8,18 @@
 	"/dad-rock": [
 		"src/routes/dad-rock/+page.js"
 	],
+	"/layouts": [
+		"src/routes/layouts/+layout.js"
+	],
+	"/layouts/blember": [
+		"src/routes/layouts/+layout.js"
+	],
+	"/layouts/melee": [
+		"src/routes/layouts/+layout.js"
+	],
+	"/layouts/yap": [
+		"src/routes/layouts/+layout.js"
+	],
 	"/postcard/[type]": [
 		"src/routes/postcard/[type]/+page.js"
 	],

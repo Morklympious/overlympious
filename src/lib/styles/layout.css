@@ -1,0 +1,80 @@
+/*
+ * shared.css: pieces every 16:9 game layout reuses.
+ *
+ * Reuse lives here, not in OBS. If two layouts use .side, their camera and
+ * chat boxes are the same size, so they export identical rects and the same
+ * native render sizes (which slot-generator.py requires for a shared source).
+ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    /* Palette, from your Melee layout */
+    --color-m-dark: #191C24;
+    --color-m-light: #F7F4EA;
+
+    /* Spacing: 0.25rem = 4px padding and gaps, same as Melee */
+    --gap: 4px;
+
+    /* Game size. 1440 = exactly 75% of 1920, so the capture scales by a clean 0.75
+       and 1440 * 9/16 = 810 is a whole number. Change this one value and every
+       layout using it reflows; re-export to update OBS. */
+    --game-w: 1440px;
+    --game-h: calc(var(--game-w) * 9 / 16);
+
+    /* Whatever is left beside the game, after outer padding (2 gaps) and the gap between. */
+    --side-w: calc(100vw - var(--game-w) - 3 * var(--gap));
+
+    --font-display: "Quantify", "Fjalla One", Impact, sans-serif;
+}
+
+html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: transparent;
+}
+
+.panel { background: var(--color-m-dark); }
+
+/* Page background for framed layouts: the light colour shows through as the gaps. */
+.framed {
+    background: var(--color-m-light);
+    padding: var(--gap);
+    gap: var(--gap);
+    width: 100vw;
+    height: 100vh;
+}
+
+/* ---- Side column: portrait camera on top, chat filling the rest ----
+   Camera is 3:4 portrait at the column's full width (468 x 624 at the default
+   game width). Both rows have fixed sizes, so content can never move them. */
+.side {
+    display: grid;
+    grid-template-rows: calc(var(--side-w) * 4 / 3) 1fr;
+    gap: var(--gap);
+    min-height: 0;
+}
+
+/* ---- Camera rings, drawn just outside the camera box ----
+   The layout page sits under the camera in OBS, so a ring outside the box
+   stays visible around the video. */
+.cam-ring {
+    outline: 6px solid var(--color-m-light);
+    outline-offset: 4px;
+}
+
+/* Now Playing widget: one fixed size everywhere it's used, so a single
+   browser source works in every layout (see native render sizes). */
+.now-playing {
+    width: 600px;
+    height: 127px;
+}
+
+.title {
+    font: 64px/1 var(--font-display);
+    letter-spacing: 0.08em;
+    color: var(--color-m-light);
+    display: grid;
+    place-items: center;
+}
